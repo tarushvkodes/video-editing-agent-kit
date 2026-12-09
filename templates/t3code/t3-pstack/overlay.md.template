@@ -1,0 +1,21 @@
+# pstack Overlay for T3 Code + Purdue Antigravity
+
+Layers on top of upstream `pstack` (`github.com/cursor/plugins`). Pair with `~/.config/t3-pstack/models.md`.
+
+## Delegation Rules
+- Delegate via T3 `delegate_task` (`isolation: "worktree"` for parallel code writers). Call `orchestrator_capabilities` before the first dispatch and after any dispatch error.
+- Skip delegation when briefing costs more than doing the slice directly.
+- Launch independent slices in parallel, but serialize heavy builds/tests/video renders to avoid host RAM/CPU thrashing (see `~/.agents/skills/antigravity-purdue-scaling/SKILL.md`).
+- Every delegated brief includes an explicit done check and asks workers to batch independent parallel tool calls into multi-tool turns to preserve the shared upstream RPM budget.
+
+## Pool Order
+0. **Purdue Gemini Enterprise via `antigravity_purdue` (default):**
+   - Primary workers: `antigravity_purdue/claude-opus-5-5` (`{"thought_level": "high"}` or `"max"`) and `antigravity_purdue/gemini-4-neon` (`{"thought_level": "xhigh"}`).
+   - Narrow review seats: `antigravity_purdue/gemini-4-carbon` and `antigravity_purdue/gemini-4-hydrogen` (`{"thought_level": "high"}`) — review only, narrow slice, reads capped at 150 lines, skeleton first, independently verify file/test claims.
+   - Known Purdue quirks: `gemini-3.1-pro-preview` is disabled (`400 MODEL_NOT_ENABLED`); avoid synthetic fixtures combining real-looking person names + SSN + pay (triggers Model Armor).
+1. **Personal Antigravity pool (`antigravity`):** fallback when Pool 0 is unavailable.
+2. **Claude subscription (`claudeAgent`):** Opus 5.5 (`effort=xhigh`) for lead judgment and fallback.
+
+## Cross-Family Reviews
+- Reviewers must come from a different model family than the author and inspect an exact commit SHA.
+- Every finding must cite `file:line` or a reproduced command + output.

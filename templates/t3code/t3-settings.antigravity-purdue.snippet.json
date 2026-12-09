@@ -1,0 +1,18 @@
+{
+  "providerInstances": {
+    "antigravity_purdue": {
+      "driver": "antigravity",
+      "displayName": "Antigravity Purdue",
+      "enabled": true,
+      "usageAccess": "allowed",
+      "config": {
+        "authMethod": "oauth-business",
+        "apiKey": "",
+        "gcpProject": "purdue-prod-geminienterprise",
+        "gcpLocation": "us",
+        "binaryPath": "",
+        "customModels": []
+      }
+    }
+  }
+}

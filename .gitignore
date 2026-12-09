@@ -1,0 +1,13 @@
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/
+kits/capture/bin/
+raw/
+out/
+qa/
+.venv/
+*.mp4
+*.mov
+*.mkv
+*.wav

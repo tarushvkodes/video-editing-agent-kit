@@ -1,0 +1,45 @@
+{
+  "fps": 60,
+  "motionBlur": { "samples": 6, "shutter": 180 },
+  "items": [
+    {
+      "type": "title",
+      "dur": 2.5,
+      "title": ["Product Walkthrough"]
+    },
+    {
+      "type": "shot",
+      "src": "raw/demo/take-01.mp4",
+      "size": [3024, 1964],
+      "crop": [0, 74, 3024, 1890],
+      "in": 0,
+      "out": 12.0,
+      "cam": [
+        { "t": 0 },
+        { "t": 1.2, "box": [180, 220, 1100, 620], "move": 0.9 },
+        { "t": 4.0, "box": [1650, 920, 760, 420], "move": 0.75 },
+        { "t": 7.0, "z": 1, "move": 0.85 },
+        { "t": 9.0, "box": [2200, 1400, 680, 320], "move": 0.8 },
+        { "t": 11.0, "z": 1, "move": 0.75 }
+      ]
+    },
+    {
+      "type": "step",
+      "dur": 1.5,
+      "title": ["Verification"]
+    },
+    {
+      "type": "shot",
+      "src": "raw/demo/take-02.mp4",
+      "size": [1920, 1080],
+      "in": 1.0,
+      "out": 9.0,
+      "cam": [
+        { "t": 0 },
+        { "t": 1.0, "box": [120, 140, 640, 360], "move": 0.8 },
+        { "t": 3.5, "box": [1100, 500, 620, 340], "move": 0.7 },
+        { "t": 6.0, "z": 1, "move": 0.85 }
+      ]
+    }
+  ]
+}

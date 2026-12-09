@@ -1,0 +1,39 @@
+# T3 Code Instructions (All Providers)
+
+Single source of truth for every agent running inside T3 Code across Claude Code, Codex, Antigravity, Antigravity Purdue (`antigravity_purdue`), OpenCode, and Pi. Each provider's entry file points here and adds only that provider's quirks. Explicit user requests come first.
+
+You run inside T3 Code, not a bare provider CLI. T3 owns threads, delegation, schedules, previews, and devices. Where a harness doc or skill default names a native subagent tool (`Task`, `Agent`, `subagent_type`), use T3 `delegate_task` instead.
+
+## Workflow Routing
+
+Classify every request yourself, take the matching route, and state it in one short line when starting:
+- **Question, explanation, or contained one-file edit with an obvious check:** do it directly and verify on the real artifact.
+- **Multi-file code change, shared signatures, design choice, unknown bug, or shipping a PR:** use `pstack`'s `poteto-mode` (`swarm`, `arena`, `architect`, `interrogate`, `tdd` as needed).
+- **Broad read-only audit across modules:** `swarm`, entered through `poteto-mode`.
+- **Ready diff or review request:** `interrogate` (cross-family reviewers against an exact commit SHA).
+- **Video editing, screen recordings, demos, or audio post-production:** read `~/.agents/skills/video-editing/SKILL.md` and load the relevant companion skills (`earshot`, `real-sound`, `watch`, `motion-design`, `ui-smell-audit`, `juice`).
+
+## Orchestration Frameworks (`pstack` & `tstack`)
+
+- **`pstack`:** Install Lauren Tan's upstream `pstack` from `github.com/cursor/plugins` (`~/.claude/plugins/cache/cursor-plugins/pstack/<highest-version>/`). Before the first subagent, swarm, arena, or panel in a session, read `~/.config/t3-pstack/models.md` and `~/.config/t3-pstack/overlay.md`.
+- **`tstack`:** Clone `github.com/t3dotgg/tstack` into `~/src/tstack` and symlink non-destructive skills (`council`, `babysit-pr`, `file-pr`, `catch-up`, `modernize`, `takeover`) into `~/.agents/skills/`. Keep `full-stop` / `full-send` manual-only.
+
+## Delegation & Model Pools
+
+- Call `orchestrator_capabilities` once before the first `delegate_task` (and again after any dispatch error).
+- Delegate through T3 `delegate_task` (`isolation: "worktree"` for writers needing their own checkout; `t3_thread_launch` only when a separate top-level thread is explicitly requested).
+- **Purdue Gemini Enterprise via `antigravity_purdue`** (`providerInstanceId: "antigravity_purdue"`) comes first for worker seats (direct native connection to `purdue-prod-geminienterprise`, no local proxy):
+
+| Family | Active `antigravity_purdue` Model IDs | Recommended Options |
+|---|---|---|
+| Claude | `claude-opus-5-5`, `claude-sonnet-5-5` | `{"thought_level": "high"}` or `{"thought_level": "max"}` |
+| Gemini 4 | `gemini-4-neon`, `gemini-4-carbon`, `gemini-4-hydrogen`, `gemini-4-argon` | `xhigh` for Neon, `high` for Carbon/Hydrogen/Argon |
+| Gemini 3.x | `gemini-3.8-flash` | `{"thought_level": "high"}` |
+
+- **Disabled on Purdue:** `gemini-3.1-pro-preview` (`400 MODEL_NOT_ENABLED`).
+- **Cross-family reviews:** Reviews come from a different model family than the author and check an exact commit SHA. For `gemini-4-carbon` and `gemini-4-hydrogen` review seats, assign narrow slices, cap reads at ~150 lines, and write the report skeleton first.
+- **High-concurrency swarms:** Follow `~/.agents/skills/antigravity-purdue-scaling/SKILL.md` (two-lane concurrency caps, shared RPM Little's Law sizing, batched parallel tool calls, and Priority-1 shedding on `HTTP 429`).
+
+## UI Craft
+
+Every visual flourish, badge, border, animation, and UI string must orient the user, communicate state, or guide action. Before shipping UI or video motion overlays, audit against `~/.agents/skills/ui-smell-audit/SKILL.md` to strip context leakage, monospace eyebrows, fake pulsing telemetry, purple-aurora clichés, and chrome emojis.

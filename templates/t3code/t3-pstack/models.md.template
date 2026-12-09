@@ -1,0 +1,14 @@
+# pstack model configuration (T3). Format: `<providerInstanceId>/<model> [option=value]`.
+# Routing: Purdue Gemini Enterprise directly via `antigravity_purdue` (no local proxy) comes first.
+# Fallback if Purdue is unavailable: `claudeAgent/claude-opus-5-5 effort=xhigh`.
+feature, refactoring: antigravity_purdue/claude-opus-5-5 thought_level=high
+bug-fix: antigravity_purdue/claude-opus-5-5 thought_level=high
+perf-issue: antigravity_purdue/claude-opus-5-5 thought_level=high
+hillclimb: antigravity_purdue/claude-opus-5-5 thought_level=high
+judgment and prose: claudeAgent/claude-opus-5-5 effort=xhigh
+swarm workers: antigravity_purdue/claude-opus-5-5 thought_level=high
+arena runners: claudeAgent/claude-opus-5-5 effort=xhigh, antigravity_purdue/gemini-4-neon thought_level=xhigh
+arena cross-judge pool: claudeAgent/claude-opus-5-5 effort=xhigh, antigravity_purdue/gemini-4-neon thought_level=xhigh
+# Review panels include Gemini 4 seats (Carbon/Hydrogen: review only, narrow slices, reads <= 150 lines).
+# Drop any seat from the author's model family.
+interrogate reviewers: claudeAgent/claude-opus-5-5 effort=xhigh, antigravity_purdue/gemini-4-neon thought_level=xhigh, antigravity_purdue/gemini-4-carbon thought_level=high, antigravity_purdue/gemini-4-hydrogen thought_level=high

@@ -1,0 +1,5 @@
+Set up this Video Editing Agent Kit on my machine by following AGENT_SETUP.md in this folder.
+
+1. Run ./install-skills.sh --install-agy-purdue to install all bundled video-editing, audio, watch, motion-design, UI-audit, and Purdue scaling skills across my agent providers.
+2. Add the native `antigravity_purdue` provider (`purdue-prod-geminienterprise`, location `us`, `oauth-business`) to my T3 Code settings (backing up settings.json first) and pause when you need me to complete Purdue SSO + Duo login.
+3. Help me install the local video & audio toolchain from docs/VIDEO_TOOLCHAIN_SETUP.md (ffmpeg, yt-dlp, whisper-cpp, earshot, wav2vec2 align venv) and verify everything with camera.test.ts and a quick `antigravity_purdue` smoke test.
